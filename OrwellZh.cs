@@ -8,11 +8,12 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 
-internal static class OrwellZh {
+internal static partial class OrwellZh {
     sealed class Entry {
-        public string Path,Old,New,Blob,Stored,Destination,Backup,Prepared,Journal;
+        public string Path,Old,New,Blob,Stored,Destination,Backup,Prepared,Journal,Present;
         public int Length;
-        public bool HadFile;
+        public bool HadFile, Adapted;
+        public byte[] Ready;
         public long CurrentSize, BackupSize, DeltaWork;
     }
     const string BackupDir="Orwell-ZH-17763934-originals";
@@ -44,6 +45,7 @@ internal static class OrwellZh {
             Remaining(bytes);
         }
         public void Remaining(long bytes) { total = Math.Max(1L, completed + bytes); }
+        public void Extend(long bytes) { total = checked(total + bytes); }
         public void Stage(string name, int index = 0, int count = 0) {
             label = count == 0 ? name : name + "  " + index + "/" + count;
             Publish(true);
@@ -83,6 +85,8 @@ internal static class OrwellZh {
         // Install: read old + hash before replace, delta, write + two hashes.
         // Making the initial backup also costs a copy and a verification pass.
         if (restore) return e.CurrentSize + 3L * e.BackupSize;
+        if (e.Ready!=null) return e.CurrentSize + 3L * e.Length
+             + (e.BackupSize == 0 ? 2L * e.CurrentSize : 0L);
         return 2L * e.CurrentSize + e.DeltaWork + 3L * e.Length
              + (e.BackupSize == 0 ? 2L * e.CurrentSize : 0L);
     }
@@ -157,13 +161,13 @@ internal static class OrwellZh {
         if(count<0)throw new InvalidDataException("差分长度无效。");
         var b=r.ReadBytes(count);if(b.Length!=count)throw new EndOfStreamException();return b;
     }
-    static void Decode(Entry e, WorkMeter work, int index, int count) {
+    static byte[] DecodeData(Entry e, WorkMeter work, int index, int count, byte[] inputBytes) {
         work.Stage("校验差分数据", index, count);
         using (var stream = OpenResource(e.Blob)) {
             if (Hash(stream, work) != e.Stored) throw new InvalidDataException("差分文件校验失败：" + e.Path);
         }
-        if (e.Old != "-") work.Stage("读取原件", index, count);
-        byte[] old=e.Old=="-"?new byte[0]:ReadOriginal(e.Destination, work);
+        if (e.Old != "-" && inputBytes==null) work.Stage("读取原件", index, count);
+        byte[] old=inputBytes??(e.Old=="-"?new byte[0]:ReadOriginal(e.Destination, work));
         work.Stage("解压并重建汉化文件", index, count);
         using(var input=new GZipStream(OpenResource(e.Blob),CompressionMode.Decompress))
         using(var r=new BinaryReader(input)) {
@@ -205,9 +209,14 @@ internal static class OrwellZh {
                 if(output!=size)throw new InvalidDataException("差分未覆盖目标文件。");
             } else throw new InvalidDataException("差分类型和原件不符。");
             if(input.ReadByte()!=-1)throw new InvalidDataException("差分存在多余数据。");
-            work.Stage("写入临时文件", index, count);
-            WritePrepared(e.Prepared,data,work);
+            return data;
         }
+    }
+    static void Decode(Entry e, WorkMeter work, int index, int count) {
+        byte[] data=e.Ready??DecodeData(e,work,index,count,null);
+        work.Stage("写入临时文件", index, count);
+        WritePrepared(e.Prepared,data,work);
+        e.Ready=null;
         work.Stage("校验重建文件", index, count);
         if(Fingerprint(e.Prepared, work)!=e.New)throw new InvalidDataException("重建文件校验失败："+e.Path);
     }
@@ -217,27 +226,32 @@ internal static class OrwellZh {
         foreach(string dir in Directory.GetDirectories(directory,"*",SearchOption.AllDirectories).OrderByDescending(x=>x.Length))Directory.Delete(dir);
         Directory.Delete(directory);
     }
-    internal static string Execute(string root, string mode, Action<int,string> progress, Func<bool> confirm, out bool changed) {
+    internal static string Execute(string root, string mode, Action<int,string> progress, Func<string,bool,bool> confirm, out bool changed, out bool partial) {
         if (mode != "install" && mode != "restore" && mode != "check")
             throw new ArgumentException("无法识别操作。");
         root=Path.GetFullPath(root);
+#if EMBEDDED
+        // Even a valid game folder can put the transaction journal over MAX_PATH.
+        if(root.Length>128 && !root.StartsWith(@"\\?\",StringComparison.Ordinal))
+            root=root.StartsWith(@"\\",StringComparison.Ordinal)?@"\\?\UNC\"+root.Substring(2):@"\\?\"+root;
+#endif
         progress(0, "读取补丁清单");
         string[] lines=ManifestLines().ToArray();
         if (lines.Length != 30) throw new InvalidDataException("此版本须包含 29 个补丁文件，安装清单不完整。");
         string[] header=lines[0].Split('\t');
-        if(header.Length!=3||header[0]!="OZ1"||header[1]!="17763934")
-            throw new InvalidDataException("主程序与 Steam 构建 17763934 不匹配。\r\n"+root);
+        if(header.Length!=3||header[0]!="OZ1")
+            throw new InvalidDataException("内嵌差分清单格式无效。");
         var list=new List<Entry>();var used=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach(string line in lines.Skip(1)) {
             var s=line.Split('\t');if(s.Length!=6||!used.Add(s[0]))throw new InvalidDataException("清单文件无效。");
             list.Add(new Entry{Path=s[0],Old=s[1],New=s[2],Length=Int32.Parse(s[3]),Blob=s[4],Stored=s[5],
                 Destination=Within(root,s[0]),Backup=Within(Path.Combine(root,BackupDir),s[0])});
         }
-        string exe = Path.Combine(root, "Ignorance.exe");
+        CheckPaths(root,list);
         bool restore = mode == "restore";
-        long budget = Size(exe);
-        if (mode == "install" && confirm != null)
-            budget += Size(Within(root,"Ignorance_Data/globalgamemanagers"))
+        long budget = 0;
+        if (mode == "install")
+            budget += Size(Within(root,"Ignorance.exe"))+Size(Within(root,"Ignorance_Data/globalgamemanagers"))
                     + Size(Within(root,"Ignorance_Data/Managed/UnityEngine.dll"));
         foreach (Entry e in list) {
             e.CurrentSize = Size(e.Destination);
@@ -247,10 +261,9 @@ internal static class OrwellZh {
             if (mode == "install") budget += BackupVerificationBytes(e);
         }
         var meter = new WorkMeter(progress, budget);
-        meter.Stage("校验游戏主程序");
-        if (Fingerprint(exe, meter) != header[2])
-            throw new InvalidDataException("主程序与 Steam 构建 17763934 不匹配。\r\n"+root);
-        return Apply(root, mode, list, meter, confirm, out changed);
+        meter.Stage("识别游戏与资源目录");
+        if (!GameFolder(root)) throw new InvalidDataException("未能识别《奥威尔：无知即力量》的游戏目录。");
+        return Apply(root, mode, list, meter, header[2], confirm, out changed, out partial);
     }
 #if !EMBEDDED
     static int Run(string[] args) {
@@ -260,9 +273,9 @@ internal static class OrwellZh {
         if(mode!="install"&&mode!="restore"&&mode!="check")throw new ArgumentException("用法：OrwellZh.exe install|restore|check [游戏目录]");
         string root=args.Length>1?args[1]:Path.GetDirectoryName(typeof(OrwellZh).Assembly.Location);
         Console.WriteLine("目标目录：" + Path.GetFullPath(root));
-        bool changed;
-        Console.WriteLine(Execute(root, mode, delegate {}, null, out changed));
-        return 0;
+        bool changed,partial;
+        Console.WriteLine(Execute(root, mode, delegate {}, null, out changed, out partial));
+        return partial?3:0;
     }
     public static int Main(string[] args){try{return Run(args);}catch(Exception ex){Console.Error.WriteLine(ex.Message);return 1;}}
 #endif
@@ -284,6 +297,7 @@ internal static class OrwellZh {
             meter.Stage("复核原件备份", index, list.Count);
             if (Fingerprint(e.Backup, meter) != e.Old)
                 throw new IOException("还原所需的原件备份无效：" + e.Path);
+            CheckReceipt(e);
         }
     }
     const string WorkPrefix = ".orwell-zh-work-";
@@ -297,44 +311,102 @@ internal static class OrwellZh {
                 throw new IOException("上次操作遗留恢复文件，本次未写入。请保留原件备份并先核对恢复目录：" + path);
         }
     }
-    static string Apply(string root, string mode, List<Entry> list, WorkMeter meter, Func<bool> confirm, out bool changed) {
-        changed = false;
+    static string Apply(string root, string mode, List<Entry> list, WorkMeter meter, string referencePlayer, Func<string,bool,bool> confirm, out bool changed, out bool partial) {
+        changed = false;partial=false;
         var lockPath=Path.Combine(root,".OrwellZh-17763934.lock");
         using(var patchLock=new FileStream(lockPath,FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None,1,FileOptions.DeleteOnClose)) {
             CheckRecovery(root);
             bool restore=mode=="restore";var plan=new List<Entry>();int original=0,localized=0;
-            foreach(var e in list) {
-                meter.Stage("核对游戏文件", original + localized + 1, list.Count);
-                string present=Fingerprint(e.Destination, meter);
-                if(present==e.Old)original++;else if(present==e.New)localized++;else throw new InvalidDataException("检测到其他版本或改动，已停止："+e.Path);
-                if(mode=="check")continue;
-                if(e.Old!="-" && (present==e.New || (!restore && File.Exists(e.Backup)))) {
-                    meter.Stage("核对原件备份", original + localized, list.Count);
-                    if(Fingerprint(e.Backup, meter)!=e.Old)
-                        throw new InvalidDataException((present==e.New ? "还原所需的原件备份无效：" : "已有备份与原件不符：")+e.Path);
-                }
-                if(present==(restore?e.Old:e.New))continue;
-                plan.Add(e);
+            for(int i=0;i<list.Count;i++) {
+                var e=list[i];
+                meter.Stage("核对游戏文件",i+1,list.Count);
+                e.Present=Fingerprint(e.Destination,meter);
             }
-            // These Unity files are not delta inputs. Changed versions need compatibility consent.
-            if (mode == "install" && confirm != null) {
+            var blocked=new Dictionary<Entry,string>();
+            string stateName=Within(root,RecordName),missing=null,stateProblem=null;
+            bool hasRecord=File.Exists(stateName);
+            Dictionary<string,string> owned;
+            try { owned=ReadState(stateName,list); }
+            catch(InvalidDataException ex) { stateProblem=RecordName+" "+ex.Message;owned=new Dictionary<string,string>(); }
+            var differences=new List<string>();
+            if (mode=="install") {
                 meter.Stage("检查游戏兼容性");
-                string managers = Within(root, "Ignorance_Data/globalgamemanagers");
-                string engine = Within(root, "Ignorance_Data/Managed/UnityEngine.dll");
-                string managersHash = Fingerprint(managers, meter), engineHash = Fingerprint(engine, meter);
-                if (managersHash == "-" || engineHash == "-")
-                    throw new InvalidDataException("游戏缺少必要文件：" + (managersHash == "-" ? managers : engine));
-                if ((managersHash != "70284abcceace3b98d7bd08f65c9eceea67bb303a844dde5f1592457fb1fc2a8" ||
-                     engineHash != "e280d32cc3e798e977ca60dd14d89bbb8629da0236a3831ffb9c7339a4308460") &&
-                    !confirm()) throw new OperationCanceledException();
-                if (!File.Exists(managers) || !File.Exists(engine))
-                    throw new InvalidDataException("确认期间游戏必要文件已丢失，已停止。");
+                differences=InspectGame(root,referencePlayer,meter,out missing);
+            }
+            // A v0.1.0 installation had per-file backups but no consolidated record.
+            bool legacy=!hasRecord && (list.Where(e=>e.Old!="-").All(e=>e.BackupSize>0) ||
+                list.Any(e=>e.Old!="-" && e.BackupSize>0 && (e.Present==e.New || File.Exists(e.Backup+ReceiptSuffix))));
+            if(legacy)foreach(var e in list)
+                if(e.Present==e.New && !File.Exists(e.Backup+ReceiptSuffix))owned[e.Path]=StateRow(e);
+            var targets=new List<Entry>();
+            int index=0;
+            foreach(var e in list) {
+                ++index;
+                string present=e.Present;
+                if(stateProblem!=null) {blocked[e]=stateProblem;continue;}
+                if(missing!=null) {blocked[e]="缺少运行所需文件 "+missing;continue;}
+                if(restore && hasRecord && !owned.ContainsKey(e.Path))continue;
+                if(restore && !hasRecord && e.Old=="-" && !legacy && present==e.New)continue;
+                string reference=e.Old;
+                try {
+                    PrepareVariant(e,present,mode,meter);
+                    if(present!=e.Old && present!=e.New)
+                        throw new InvalidDataException(e.Old=="-"?"同名文件非本补丁所有，不能覆盖":"文件内容无法识别");
+                    if(owned.ContainsKey(e.Path) && owned[e.Path]!=StateRow(e))
+                        throw new InvalidDataException("与本机上次安装记录不一致");
+                    if(present==e.Old)original++;else localized++;
+                    if(mode=="check")continue;
+                    if(e.Old!="-" && (present==e.New || ((!restore||e.Adapted) && File.Exists(e.Backup)))) {
+                        meter.Stage("核对原件备份",index,list.Count);
+                        if(Fingerprint(e.Backup,meter)!=e.Old)
+                            throw new InvalidDataException(present==e.New?"还原所需的原件备份缺失或已损坏":"已有备份与原件不符");
+                    }
+                    if(!hasRecord && present==e.New && (e.Old!="-" || legacy))owned[e.Path]=StateRow(e);
+                    if(!restore && present!=reference && present==e.Old && e.Adapted)
+                        differences.Add(e.Path+"（"+Content(e)+"，已定位可安全替换的内容）");
+                    targets.Add(e);
+                } catch(InvalidDataException ex) {
+                    if(mode=="check")throw;
+                    blocked[e]=ex.Message.Replace(e.Path+"。","").Replace("："+e.Path,"");
+                } catch(IOException ex) {
+                    if(mode=="check")throw;
+                    blocked[e]=ex.Message;
+                }
             }
             if (mode=="check") return "原版状态 "+original+" 项，汉化状态 "+localized+" 项。";
+            Dependencies(list.Where(e=>targets.Contains(e)||blocked.ContainsKey(e)).ToList(),blocked,restore);
+            targets.RemoveAll(blocked.ContainsKey);
+            plan=targets.Where(e=>e.Present!=(restore?e.Old:e.New)).ToList();
+            bool incomplete=blocked.Count!=0;
+            if(incomplete || differences.Count>0) {
+                string verb=restore?"还原":"安装";
+                var note=new StringBuilder();
+                if(differences.Count>0)
+                    note.Append("以下文件与制作汉化时使用的版本不同：\r\n").Append(String.Join("\r\n",differences.ToArray())).Append("\r\n\r\n");
+                if(incomplete) {
+                    note.Append("以下项目将保留现状，").Append(restore?"相关内容可能仍为中文。":"相关汉化可能缺失。")
+                        .Append("\r\n").Append(BlockedRows(blocked)).Append("\r\n\r\n");
+                    if(plan.Count==0)note.Append("没有可以安全"+verb+"的项目。");
+                    else note.Append("可安全"+verb+" "+plan.Count+" 项：\r\n")
+                        .Append(String.Join("\r\n",plan.Select(e=>e.Path+"（"+Content(e)+"）").ToArray()));
+                    note.Append("\r\n\r\n取消不会修改游戏文件。");
+                } else note.Append("已核对所需资源，继续将备份原件并安装兼容内容。取消不会修改游戏文件。");
+                note.Append("\r\n\r\n是否继续"+verb+"？");
+                if(confirm==null || !confirm(note.ToString(),incomplete))throw new OperationCanceledException();
+                CheckPaths(root,list);
+                if(!GameFolder(root) || (!restore && missing==null && !File.Exists(Within(root,"Ignorance_Data/Managed/UnityEngine.dll"))))
+                    throw new InvalidDataException("确认期间游戏必要文件发生变化，已停止。");
+                meter.Extend(targets.Sum(e=>e.CurrentSize));
+                foreach(var e in targets)
+                    if(Fingerprint(e.Destination,meter)!=e.Present)throw new IOException("目标文件复核失败："+e.Path);
+            }
+            list=targets;
+            partial=incomplete;
             long backups = restore ? 0L : list.Sum(e => BackupVerificationBytes(e));
             meter.Remaining(plan.Sum(e => Pending(e, restore)) + list.Except(plan).Sum(e => e.CurrentSize) + backups);
             if (plan.Count==0) {
                 VerifyResult(list, restore, meter);
+                if(incomplete)return PartialReport(restore,0,list.Count,blocked);
                 return (restore ? "当前没有可还原的汉化安装。" : "当前版本已安装。") + "已核对，本次未改动。";
             }
 #if !EMBEDDED
@@ -363,7 +435,7 @@ internal static class OrwellZh {
                     } else {
                         Decode(e,meter,prepared,plan.Count);
                         if(e.Old!="-"&&!File.Exists(e.Backup)) {
-                            EnsureParent(e.Backup);var copy=e.Backup+"."+Guid.NewGuid().ToString("N")+".tmp";
+                            EnsureParent(e.Backup);var copy=Within(work,"original.tmp");
                             try{
                                 meter.Stage("备份原件", prepared, plan.Count);
                                 Copy(e.Destination,copy,meter);
@@ -373,11 +445,13 @@ internal static class OrwellZh {
                             }
                             finally{if(File.Exists(copy))File.Delete(copy);}
                         }
+                        SaveReceipt(e);
                     }
                 }
                 foreach(var e in plan) {
                     meter.Stage(restore ? "核对并还原文件" : "核对并安装文件", applied.Count+1, plan.Count);
                     if(Fingerprint(e.Destination,meter)!=(restore?e.New:e.Old))throw new IOException("操作期间文件发生变化："+e.Path);
+                    CheckReceipt(e);
                     EnsureParent(e.Destination);EnsureParent(e.Journal);e.HadFile=File.Exists(e.Destination);
                     if(restore&&e.Old=="-")File.Move(e.Destination,e.Journal);
                     else if(e.HadFile)File.Replace(e.Prepared,e.Destination,e.Journal);
@@ -386,7 +460,12 @@ internal static class OrwellZh {
                 }
                 VerifyResult(list, restore, meter);
                 meter.Stage("清理临时文件");
+                foreach(var e in applied) {
+                    if(restore)owned.Remove(e.Path);else owned[e.Path]=StateRow(e);
+                }
+                SaveState(stateName,owned,work);
                 changed = true;
+                if(incomplete)return PartialReport(restore,applied.Count,list.Count-applied.Count,blocked);
                 return restore ? "已还原汉化。" : "简体中文补丁已安装。";
             } catch (Exception problem) {
                 if (applied.Count == 0) throw new IOException(problem.Message + " 本次未替换游戏文件。", problem);

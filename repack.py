@@ -13,7 +13,8 @@ from tempfile import TemporaryDirectory
 
 import bsdiff4.core
 import numpy as np
-from build import BASE, MANIFEST_SHA, OUTPUT, checked
+from build import BASE, MANIFEST_SHA, LAYOUT_SHA, OUTPUT, checked
+from layout import generate
 from setup_manifest import read_targets
 
 def digest(data):
@@ -62,8 +63,8 @@ def main():
     staged = {p.relative_to(staging).as_posix() for p in staging.rglob("*") if p.is_file()}
     if len(rows) != 29 or len(expected) != 28 or staged != expected:
         raise ValueError(("Expected exactly the 28 localized targets", sorted(expected-staged), sorted(staged-expected)))
-    if digest((original / "Ignorance.exe").read_bytes()) != lines.splitlines()[0].split("\t")[2]:
-        raise ValueError("Use an unmodified copy of the matching game for data generation.")
+    if not (original / "Ignorance.exe").is_file():
+        raise ValueError("The source game is missing Ignorance.exe")
     with TemporaryDirectory(prefix="package-", dir=BASE) as tmp:
         tmp = Path(tmp)
         resources = tmp / "resources"
@@ -94,11 +95,13 @@ def main():
         new_manifest = ("\r\n".join(records)+"\r\n").encode("utf-8")
         read_targets(new_manifest.decode("utf-8"))
         (resources/"manifest.tsv").write_bytes(new_manifest)
-        for name in ("OrwellZh.cs","SetupWindow.cs","setup.manifest","setup_manifest.py"):
+        generate(project,original,staging,rows,resources/"layout.bin")
+        for name in ("OrwellZh.cs","SetupWindow.cs","Compatible.cs","setup.manifest","setup_manifest.py"):
             shutil.copyfile(BASE/name,tmp/name)
         builder = (BASE/"build.py").read_text("utf-8-sig")
         if builder.count(MANIFEST_SHA) != 1:
             raise ValueError("Unexpected build.py")
+        builder=builder.replace(LAYOUT_SHA,digest((resources/"layout.bin").read_bytes()))
         (tmp/"build.py").write_text(builder.replace(MANIFEST_SHA,digest(new_manifest)),encoding="utf-8")
         subprocess.run([sys.executable,"-B","build.py"],cwd=tmp,check=True)
         output = BASE / "out"

@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.6.2")]
 [assembly: AssemblyTitle(Installer.Title)]
 [assembly: AssemblyDescription("安装和还原《奥威尔：无知即力量》简体中文补丁")]
 [assembly: AssemblyVersion(Installer.Version + ".0")]
@@ -30,9 +31,8 @@ internal sealed class Result
 
 internal static class Installer
 {
-    internal const string Version = "0.1.0";
+    internal const string Version = "0.1.1";
     internal const string Title = "奥威尔：无知即力量 汉化补丁 v" + Version;
-    internal const string Warning = "所需资源存在变化，可能无法达到预期效果，是否继续安装？";
     static readonly string Exe = Assembly.GetExecutingAssembly().Location;
     static readonly string Game = Path.GetDirectoryName(Exe);
 
@@ -54,26 +54,31 @@ internal static class Installer
         return false;
     }
 
-    static Result Execute(bool restore, Func<bool> confirm, Action<int, string> status)
+    static Result Execute(bool restore, Func<string,bool,bool> confirm, Action<int, string> status)
     {
         status(0, "检查游戏目录");
         if (!File.Exists(Path.Combine(Game, "Ignorance.exe")) ||
-            !Directory.Exists(Path.Combine(Game, "Ignorance_Data")))
+            !Directory.Exists(Path.Combine(Game, "Ignorance_Data")) || !OrwellZh.GameFolder(Game))
             return new Result(1, "请把安装器放进《奥威尔：无知即力量》的游戏根目录，与 Ignorance.exe 放在一起。");
         if (GameRunning()) return new Result(1, "请先退出正在运行的《奥威尔：无知即力量》。");
         try
         {
-            bool changed;
-            string message = OrwellZh.Execute(Game, restore ? "restore" : "install", status, confirm, out changed);
-            return new Result(0, message, changed);
+            bool changed, partial;
+            string message = OrwellZh.Execute(Game, restore ? "restore" : "install", status, confirm, out changed, out partial);
+            return new Result(partial ? 3 : 0, message, changed);
         }
-        catch (OperationCanceledException) { return new Result(2, "已取消安装。"); }
+        catch (OperationCanceledException) { return new Result(2, restore ? "已取消还原。" : "已取消安装。"); }
     }
 
     internal static Result Run(bool restore, Func<bool> confirm, Action<int, string> status)
     {
+        return RunWithPrompt(restore, delegate(string question, bool partial) { return confirm(); }, status, true);
+    }
+
+    internal static Result RunWithPrompt(bool restore, Func<string,bool,bool> confirm, Action<int, string> status, bool logCancellation = false)
+    {
         Result result;
-        bool warned = false;
+        string warning = null;
         try
         {
             string lockName;
@@ -88,19 +93,21 @@ internal static class Installer
                 if (!acquired) return new Result(1, "此目录中已有一个汉化安装操作正在进行。");
                 try
                 {
-                    result = Execute(restore, delegate { warned = true; return confirm(); }, status);
+                    result = Execute(restore, delegate(string text, bool partial) { warning = text; return confirm(text, partial); }, status);
                 }
                 finally { mutex.ReleaseMutex(); }
             }
         }
         catch (Exception ex) { result = new Result(1, ex.Message); }
+        // Declining the interactive prompt leaves the directory untouched.
+        if (result.Code == 2 && !logCancellation) return result;
         // A misplaced copy must not leave even a log in an unrelated folder.
-        if (result.Code != 0 && (!File.Exists(Path.Combine(Game, "Ignorance.exe")) ||
-            !Directory.Exists(Path.Combine(Game, "Ignorance_Data")))) return result;
+        if (result.Code != 0 && !OrwellZh.GameFolder(Game)) return result;
         try
         {
-            string log = (warned ? Warning + Environment.NewLine : "") + result.Message;
-            File.WriteAllText(Path.ChangeExtension(Exe, ".log"), log + Environment.NewLine, new UTF8Encoding(false));
+            string log = (warning == null ? "" : warning + Environment.NewLine) + result.Message;
+            if (OrwellZh.Plain(Game, Path.ChangeExtension(Path.GetFileName(Exe), ".log")))
+                File.WriteAllText(Path.ChangeExtension(Exe, ".log"), log + Environment.NewLine, new UTF8Encoding(false));
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
@@ -122,7 +129,11 @@ internal static class Installer
                 default: return 1;
             }
         }
-        if (quiet) return Run(restore, delegate { return accept; }, delegate { }).Code;
+        // The explicit switch covers verified, fully compatible variations only.
+        // Never treat a silent command as consent to omissions or conflicts.
+        if (quiet) return RunWithPrompt(restore, delegate(string text, bool partial) {
+            return accept && !partial;
+        }, delegate { }, true).Code;
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         using (var form = new PatchWindow())
@@ -185,9 +196,50 @@ internal sealed class PatchWindow : Form
             ExitCode = 0;
             failedRestore = null;
         }
-        if (result != null)
+        if (result != null && result.Code == 3)
+            CompatibilityDialog.ShowDetails(this, result.Message, restoring, false);
+        else if (result != null)
             MessageBox.Show(this, result.Message, Text, MessageBoxButtons.OK,
                             result.Code == 0 || result.Code == 2 ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+    }
+}
+
+internal static class CompatibilityDialog
+{
+    internal static bool ShowDetails(Form owner, string message, bool restoring, bool ask)
+    {
+        string verb = restoring ? "还原" : "安装";
+        using (var form = new Form())
+        {
+            form.Text = Installer.Title + " · " + (ask ? "确认" + verb : verb + "结果");
+            form.Font = SystemFonts.MessageBoxFont;
+            form.AutoScaleMode = AutoScaleMode.Dpi;
+            form.AutoScaleDimensions = new SizeF(96, 96);
+            form.StartPosition = FormStartPosition.CenterParent;
+            form.MinimizeBox = false;
+            form.ShowInTaskbar = false;
+            form.ClientSize = new Size(610, 386);
+            form.MinimumSize = new Size(440, 265);
+            var detail = new TextBox { Multiline = true, ReadOnly = true, BackColor = SystemColors.Window,
+                ScrollBars = ScrollBars.Vertical, WordWrap = true, Text = message, TabIndex = 2,
+                AccessibleName = verb + "详情", Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Bottom | AnchorStyles.Right };
+            detail.SetBounds(12, 12, 586, 318);
+            form.Controls.Add(detail);
+            var cancel = new Button { Text = ask ? "取消" + verb : "确定", TabIndex = 0,
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Right, DialogResult = DialogResult.Cancel };
+            cancel.SetBounds(492, 341, 106, 34);
+            form.Controls.Add(cancel);
+            form.AcceptButton = form.CancelButton = cancel;
+            if (ask)
+            {
+                var proceed = new Button { Text = restoring ? "继续还原安全项" : "继续安装兼容项",
+                    TabIndex = 1, Anchor = AnchorStyles.Bottom | AnchorStyles.Right, DialogResult = DialogResult.Yes };
+                proceed.SetBounds(322, 341, 160, 34);
+                form.Controls.Add(proceed);
+            }
+            form.ActiveControl = cancel;
+            return form.ShowDialog(owner) == DialogResult.Yes;
+        }
     }
 }
 
@@ -240,8 +292,14 @@ internal sealed class ProgressWindow : Form
         worker.WorkerReportsProgress = true;
         worker.DoWork += delegate(object sender, DoWorkEventArgs e)
         {
-            e.Result = Installer.Run(restoring,
-                delegate { return (bool)Invoke(new Func<bool>(Ask)); },
+            e.Result = Installer.RunWithPrompt(restoring,
+                delegate(string question, bool partial) {
+                    return (bool)Invoke(new Func<string,bool>(delegate(string text) {
+                        if (partial || text.Length > 650)
+                            return CompatibilityDialog.ShowDetails(this, text, restoring, true);
+                        return Ask(text);
+                    }), question);
+                },
                 delegate(int value, string message) {
                     if (value < 100) worker.ReportProgress(value, operation + " · " + message);
                 });
@@ -268,9 +326,9 @@ internal sealed class ProgressWindow : Form
         Disposed += delegate { worker.Dispose(); };
     }
 
-    bool Ask()
+    bool Ask(string question)
     {
-        return MessageBox.Show(this, Installer.Warning, Installer.Title, MessageBoxButtons.YesNo,
+        return MessageBox.Show(this, question, Installer.Title, MessageBoxButtons.YesNo,
                                MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
     }
 
