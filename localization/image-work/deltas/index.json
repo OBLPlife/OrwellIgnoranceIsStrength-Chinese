@@ -1,0 +1,170 @@
+{
+  "opinion-web": {
+    "size": 249260,
+    "localized_sha256": "a55c180cc602cee3298aa65c405488557788354fd510beb58dee4b5f706599f8",
+    "delta_sha256": "a6f9f89327d5bf7385087ec53c04a7a0d86b25c035e8fa0f9cc2d7210283e463",
+    "changed_pixels_before_encoding": 11061
+  },
+  "opinion-thumbnail": {
+    "size": 391168,
+    "localized_sha256": "73fb39d863c657dc7cd7d3743ceeb4bd5da92078664b5b413445083ebae0c0f4",
+    "delta_sha256": "c0e77aead992da1469b593021151e0d5df22d63a76a330b977123589dfa12c6f",
+    "changed_pixels_before_encoding": 12850
+  },
+  "party-web": {
+    "size": 579620,
+    "localized_sha256": "10b5e4148834ac73f2877d804502ed27e8cf590c6a47bbc23b2cfe3d2fc39816",
+    "delta_sha256": "7887ba3174ee9116ee27653f7c44fbf8b6cf589a9aecece5f78f3115c14c486b",
+    "changed_pixels_before_encoding": 5552
+  },
+  "party-bookmark": {
+    "size": 33800,
+    "localized_sha256": "50bcce0481a014c7a903a1d7404e8e07f0ffea538bd9a4aa6fe1c01151b0b579",
+    "delta_sha256": "22e4ef8a743da302c138738d52016ac35e81c246c046ac43799c8c6a2c59d067",
+    "changed_pixels_before_encoding": 3286
+  },
+  "singular-web": {
+    "size": 771628,
+    "localized_sha256": "1097dee8dae3f4ef80659c92e071bfc42a114bdc3dc0a0db31d81e0f2f6ba058",
+    "delta_sha256": "070a2507de7625390e6fa0b0c0377efd8310917f183be71aa70a6fbe7c9bffaf",
+    "changed_pixels_before_encoding": 29119
+  },
+  "timelines-web": {
+    "size": 233100,
+    "localized_sha256": "36364082bac83d76a69b426c929939cda0302c4a77ea3f973e9329575705e340",
+    "delta_sha256": "51e50ce665246e19f18226f40d7d19c6f9fbff9076b29242b98a521426c0df6a",
+    "changed_pixels_before_encoding": 13501
+  },
+  "timelines-bookmark": {
+    "size": 33800,
+    "localized_sha256": "e1aafe969b910ae1a45b55be0838efaceabae3daa8215e4794a84f4a1fed79f3",
+    "delta_sha256": "34e4e58d313349a7ab089f0593dee702853acd5d3778f5a6caaee961c2ea8a1a",
+    "changed_pixels_before_encoding": 5113
+  },
+  "timelines-graph": {
+    "size": 839808,
+    "localized_sha256": "d9b08dbde5cc1f735a8502ac503359e8a267f9d630dea1832800106de80f43dd",
+    "delta_sha256": "03a3ea0670bee13ff9bc89e3796a2cdeeeee0a1795803b9473a5d062e990fefb",
+    "changed_pixels_before_encoding": 5653
+  },
+  "watergate-banner-web": {
+    "size": 143360,
+    "localized_sha256": "f8ec18dc3ce8b6cb14750e9a105884bdaa6cc514bd9c6a70e83f53b955842236",
+    "delta_sha256": "9c9533c629d07b033302d3c61fb80ff6e826e809cccea9ce45060993d1aa3369",
+    "changed_pixels_before_encoding": 24311
+  },
+  "watergate-banner-sponsor": {
+    "size": 380304,
+    "localized_sha256": "482c411a7d744125003dfd8fb9e701b2df9965ef774e5c83b644863c272232b6",
+    "delta_sha256": "dc4c82f090793972748c8cf61a3e94d0a608e38da99052fdec279e1eb6189cd0",
+    "changed_pixels_before_encoding": 21981
+  },
+  "watergate-bookmark": {
+    "size": 33800,
+    "localized_sha256": "5750760b828bcc2df08e883a3c0c00993a102715fdbe8ad56fc8c1658f1299de",
+    "delta_sha256": "d07cdff8f242199a2bbe912a26e4750aca993de65f22ed19a0af88b66b4e6a92",
+    "changed_pixels_before_encoding": 7445
+  },
+  "cover-ignorance": {
+    "size": 1512480,
+    "localized_sha256": "d6a4ff59e793ef1f18fb85399ccd6c537089e5fbbc52a7403d5eaa9070d7b088",
+    "delta_sha256": "b2056f709c7fc4c85fdbff175fcc0fa0b38917dfed3d1868f4821bb38959e19e",
+    "changed_pixels_before_encoding": 24690
+  },
+  "cover-calvary": {
+    "size": 1512480,
+    "localized_sha256": "4020934fa6f56eb033047a855191a057ff51a1f902c9ba4f95f24584a5f422a3",
+    "delta_sha256": "50d51c534303529888c27ebe4fa74d4256b8031c1e4338a93581fe35fecda0f6",
+    "changed_pixels_before_encoding": 15997
+  },
+  "cover-flying-dog": {
+    "size": 1512480,
+    "localized_sha256": "c5a9ac724c0d8d2112973a167903b5ed5f296fde891bf67e48b9c7e772713364",
+    "delta_sha256": "8cfc2503323b694b2a6a105df9864249ba6bf0ae97e391c248d18b9203583506",
+    "changed_pixels_before_encoding": 20812
+  },
+  "parges-army-web": {
+    "size": 1058200,
+    "localized_sha256": "40586f63088b7a2ee6ac7d949717bd04afdf154bd9e7b775d900eaf72daee06a",
+    "delta_sha256": "20765a04af66bcba155d105076aa9eebc8c11b947767bda72d93024af1f37022",
+    "changed_pixels_before_encoding": 15425
+  },
+  "parges-army-bookmark": {
+    "size": 33800,
+    "localized_sha256": "33c24d55d30a229c388c33794bc2965e748a6526cac26e99a5f182a49e2c8475",
+    "delta_sha256": "c8961c78eef3fee6ee67c27216b772364ff9eee17d9113efcfa921a0c3e5667f",
+    "changed_pixels_before_encoding": 2541
+  },
+  "case-map": {
+    "size": 526320,
+    "localized_sha256": "3e9f85f703de9be46fe984df3395f9bfde0055457f712a03d509aa4b06ff12d3",
+    "delta_sha256": "658e2cc961dd47a7652116e9ecfd152e3d0de019f1f80c3e038e083c765523f6",
+    "changed_pixels_before_encoding": 25549
+  },
+  "raban-wallpaper": {
+    "size": 407552,
+    "localized_sha256": "1c281f9bb0da2b6e8a7567b8ca513cfe2c54cabe953be6b51be6a9626c5a3cfd",
+    "delta_sha256": "a4f1c3d751f93bd26b5215868325810e4cc12a88a1eb671518de809224128929",
+    "changed_pixels_before_encoding": 31857
+  },
+  "award-ilya": {
+    "size": 3264512,
+    "localized_sha256": "4c35d4a14e0abf6ed296c4f49c659ebeadfe3558f50dc43db62c4200a08e34ce",
+    "delta_sha256": "cde20326f597f45360aeb8c5b520b814157ed30233a0094437d95abf600a4c7a",
+    "changed_pixels_before_encoding": 3286
+  },
+  "school-bookmark": {
+    "size": 33800,
+    "localized_sha256": "28fc2eb04060e73adcccd9a63ed00431681859beed06346fb8d092d21a4c8b63",
+    "delta_sha256": "9c49cb12771630320c3ec0475cbdf1407859dd046c2fb8f9b8e3e8f150a63b7b",
+    "changed_pixels_before_encoding": 4876
+  },
+  "save-parges-bookmark": {
+    "size": 33800,
+    "localized_sha256": "de15307befc568817ea7d9926df775f4c8abd208b4f7b71760d18c7f0b71c5dd",
+    "delta_sha256": "e066eb7a53d4cfce60be10ddcee47b84bdf339ed1ede6768a5d133bec9ef8468",
+    "changed_pixels_before_encoding": 27093
+  },
+  "immigration-bookmark": {
+    "size": 33800,
+    "localized_sha256": "fcb215dbc3b4477f1647583d47c090a62c2e717041b8f1b3ab88e71c34a4758b",
+    "delta_sha256": "1e28bcf74594ee47c3137537547f10beb5d2bde4e8c2ad5cfbdffa8ef572014e",
+    "changed_pixels_before_encoding": 5909
+  },
+  "soteria-bookmark": {
+    "size": 33800,
+    "localized_sha256": "35cd74ba2de828a7a83253b37d5d9194b5d69b50e8c9499b9ebb30cc63d7ab6c",
+    "delta_sha256": "583627d7ad38b835be1eafe318ecc2cd1d1a916a464f67f87139ce4a198e084d",
+    "changed_pixels_before_encoding": 4919
+  },
+  "prava-bookmark": {
+    "size": 33800,
+    "localized_sha256": "d7975755a2908c4dbfe71f9de3ba5acb203452d8cb3e6d18121ed3f7c5e436f0",
+    "delta_sha256": "8c9997a893d431b96612d66dc63b40477c43b8fc5cd5f32cc734e71262647785",
+    "changed_pixels_before_encoding": 3821
+  },
+  "show-conflict": {
+    "size": 51000,
+    "localized_sha256": "95fa492aa4b6de9fff342db44c3f16df83dcdb02ce433d063879a7df2c40961d",
+    "delta_sha256": "0252958fa0ed9f260773f8cf915e8e9104497bfad836532767bde5a70dc82840",
+    "changed_pixels_before_encoding": 3848
+  },
+  "connection-ended": {
+    "size": 110616,
+    "localized_sha256": "41e773cdd0de2f3c338346a8a0ed9ca372e14b000360c2358a10bb1edf6dc7cc",
+    "delta_sha256": "06031ada83412762f53f3cbb7182c89dc842da601b5f614253dc6d5ba471f145",
+    "changed_pixels_before_encoding": 3159
+  },
+  "rally-blabber": {
+    "size": 2383200,
+    "localized_sha256": "77c9b8b6e0663474b5331a23ac6f2c1353a2a3034329ec13d03347e0a827b63d",
+    "delta_sha256": "49c6487662962c0558dad9fce523f301bdbb659c847a5386ce447649bcd2b9f7",
+    "changed_pixels_before_encoding": 5082
+  },
+  "rally-socialite": {
+    "size": 2309892,
+    "localized_sha256": "36aa97ad26d5ae91b46962959c0f5a4ed704083e337dc94a6ade315698aaf87a",
+    "delta_sha256": "8b5bea35ead0ddbc53fc3188563ad234672a5e2e74f5abbe7dc4ff7f3f9b5a48",
+    "changed_pixels_before_encoding": 12806
+  }
+}

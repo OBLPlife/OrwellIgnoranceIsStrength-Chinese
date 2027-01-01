@@ -1,0 +1,68 @@
+{
+  "advert-rhosen": {
+    "size": 149504,
+    "localized_sha256": "9850e643426ca103e666841b6515e1d05b769b01cf460302d5a1bd275c3c6fc6",
+    "delta_sha256": "39f11ea0b2888e0dda459b9a16033fa3f9f8c4ec6799beb899be01f5ef80986d",
+    "changed_pixels_before_encoding": 17513
+  },
+  "advert-university": {
+    "size": 149504,
+    "localized_sha256": "c695447b96d67e08a38126109172cf5f216c51a5ed011899fdae3b80b6119814",
+    "delta_sha256": "bebae727bd6df3f3b0b449c8817d4e814b66bbd75ae6e5200cf56b3d3c98f753",
+    "changed_pixels_before_encoding": 10276
+  },
+  "advert-bank": {
+    "size": 149504,
+    "localized_sha256": "e215edba395c617a84c908edce57e5e8724cf12ae8eba1749a43c5361eedecb3",
+    "delta_sha256": "afe2281ba38c92dd24b28ab0355d5aad0e44a366d59b841e5281e287029ed42d",
+    "changed_pixels_before_encoding": 25011
+  },
+  "advert-singular": {
+    "size": 149504,
+    "localized_sha256": "25dda7983e7b3a0eaac57d16396b8735d750fc9e70f2ae52dd7ad56f1d8cd7fa",
+    "delta_sha256": "fbaea6c58eb55806484101b016a5d51ecc3ba1f418625470cb2ca297f8f5b039",
+    "changed_pixels_before_encoding": 25661
+  },
+  "film-feature": {
+    "size": 819200,
+    "localized_sha256": "f1e002189357d54ba65222e9f5a08db7236515724c16653bc337356ceda89b94",
+    "delta_sha256": "c627be8d87cb8a3571cad92e98205863e0fccd13e632b4883f34e9b7ba6d21d6",
+    "changed_pixels_before_encoding": 52080
+  },
+  "film-homepage": {
+    "size": 819200,
+    "localized_sha256": "a9af331cf70c985e272ff88e1edfbbeb6e6a33594bdf53131fb79e7d790bef1e",
+    "delta_sha256": "8ef58609321c4f00b33de22b1ec32ebf888f132e865b0ef05c6a94f601953441",
+    "changed_pixels_before_encoding": 52549
+  },
+  "film-timelines": {
+    "size": 3530752,
+    "localized_sha256": "cb78f76e45632629fd80ed529f02b2f3ff8dc81fd5047582b0bf651011669cee",
+    "delta_sha256": "9799891f3e65012e1e90e1ce6535f99dedffe54c2f84a3f66b26e2dc83b8d3b9",
+    "changed_pixels_before_encoding": 78104
+  },
+  "gym-feature": {
+    "size": 2695168,
+    "localized_sha256": "edfa29bb1cf534e2734e8cdac939a93963809ece3be56dc0e64161c79747ff94",
+    "delta_sha256": "6313f7cdcb035484dd8ef97aaa84e6df5278e289bdb042f9ebf6fccad822218d",
+    "changed_pixels_before_encoding": 24226
+  },
+  "gym-headlines": {
+    "size": 782336,
+    "localized_sha256": "e89a420571a6bda2fd5edf8b4b76a9678001d7e7948ec4cd8071cc148ae8a492",
+    "delta_sha256": "a7bc9fe3344147591ffa0fde9c4c20adbc1bd92945cfcccac7987b76b0d6c3f1",
+    "changed_pixels_before_encoding": 26674
+  },
+  "thought-feature": {
+    "size": 2699264,
+    "localized_sha256": "b01a405ccb674e0623e70b6d21cb71d8cdf260aaa964a1f75a0621e731be5f3c",
+    "delta_sha256": "56e9a9a52b5600b9ce0899e9de08f77aab404dd8e38f43d5a98b35082aed0303",
+    "changed_pixels_before_encoding": 147145
+  },
+  "thought-headlines": {
+    "size": 3121152,
+    "localized_sha256": "4d84ad8ebd5ddb2ab4eff026d914b275c82bfb261758bca3439c8f5fcaaf7fae",
+    "delta_sha256": "f0b2ee25422c3a39dd06c505f80a698f271d59895cbff13298d8b1ac8b7477e6",
+    "changed_pixels_before_encoding": 169197
+  }
+}

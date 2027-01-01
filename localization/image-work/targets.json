@@ -1,0 +1,530 @@
+{
+  "opinion-web": {
+    "size": [
+      515,
+      121
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "168a12a17779bc2f3449d9ac59c598ee2f0b284eaf684b83ee872d7b0406bfc1",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-5903940560125776561",
+        "name": "website_beholder_opinion2_image_beholder_tnbcolumnlogo"
+      },
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-2458223781688022288",
+        "name": "website_beholder_opinion2malldestroyed_image_beholder_tnbcolumnlogo"
+      },
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "7932426254952164346",
+        "name": "website_beholder_opinion1_image_beholder_tnbcolumnlogo"
+      }
+    ]
+  },
+  "opinion-thumbnail": {
+    "size": [
+      1024,
+      764
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "8cb57d696c52a7c57dd5ecb92c7fe8393e2cf2964b7f38575415d4fc80cd51dc",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-4731899295792115889",
+        "name": "website_beholder_headlinesday3Aupdate_image_beholder_opinion2"
+      },
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-1252923499825019561",
+        "name": "website_beholder_headlinesday3A_image_beholder_nationalopinion2"
+      },
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "4078762082031859725",
+        "name": "website_beholder_headlinesday3B_image_beholder_opinion2"
+      },
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "7616115471069292854",
+        "name": "website_beholder_headlinesday3Bupdate_image_beholder_opinion2"
+      }
+    ]
+  },
+  "party-web": {
+    "size": [
+      365,
+      397
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "b6d0b734e0bfc19a30d1283c2c7bbd61697462cd4bc25783472355bd762d2dfd",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/16",
+        "path_id": "4834583537471213619",
+        "name": "header_image_party_emblem"
+      }
+    ]
+  },
+  "party-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "56b9ed5cdb4239ed7b3994903e7074c00564163a26fd3ac21b6b63e710322a7f",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "35",
+        "name": "website_party"
+      }
+    ]
+  },
+  "singular-web": {
+    "size": [
+      781,
+      247
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "f6f1a57cd25b2955da7d59682d0cbb6dcbea708a99095fe03d8d93c39cb19010",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/20",
+        "path_id": "-5714833467403525260",
+        "name": "header_image_single_logo"
+      }
+    ]
+  },
+  "timelines-web": {
+    "size": [
+      444,
+      175
+    ],
+    "format": 3,
+    "mips": 1,
+    "original_sha256": "cd0e5e0a0415c8f20936130796fdd93abe4978315cc217b9b404805014d142fb",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/23",
+        "path_id": "7481242233381360325",
+        "name": "header_image_timelines_logo"
+      }
+    ]
+  },
+  "timelines-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "fde20e469144bbd6e6c1590e68e363e6cf858d5aa26ae60f02230f4e58032da2",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "57",
+        "name": "website_timelines"
+      },
+      {
+        "file": "resources.assets",
+        "path_id": "113",
+        "name": "website_timelines"
+      }
+    ]
+  },
+  "timelines-graph": {
+    "size": [
+      486,
+      432
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "2dbfaafef505f939a7cae8390b177adc43ba55951bc4884168fd4f7e1e712bb4",
+    "textures": [
+      {
+        "file": "sharedassets3.assets",
+        "path_id": "94",
+        "name": "influencer_icon_timelines"
+      }
+    ]
+  },
+  "watergate-banner-web": {
+    "size": [
+      1024,
+      140
+    ],
+    "format": 12,
+    "mips": 1,
+    "original_sha256": "34ebfa46c4905e16589713af91e73100e7f5e95ace2b686a08cd0deaebae5631",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/25",
+        "path_id": "-5834619782148462527",
+        "name": "website_watergate_ilyamessagegeneralnote_ibtn_website_watergate_products"
+      },
+      {
+        "file": "AssetBundles/PCIGN/25",
+        "path_id": "-2172590311789807395",
+        "name": "website_watergate_ilyaprofile_ibtn_website_watergate_products"
+      },
+      {
+        "file": "AssetBundles/PCIGN/25",
+        "path_id": "6912806915262123431",
+        "name": "website_watergate_ilyamessagecassandra_ibtn_website_watergate_products"
+      },
+      {
+        "file": "AssetBundles/PCIGN/25",
+        "path_id": "7716036749821201024",
+        "name": "header_ibtn_website_watergate_products#2"
+      },
+      {
+        "file": "AssetBundles/PCIGN/25",
+        "path_id": "8043450729637224546",
+        "name": "website_watergate_ilyamessageboss_ibtn_website_watergate_products"
+      }
+    ]
+  },
+  "watergate-banner-sponsor": {
+    "size": [
+      834,
+      114
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "649ff6837f4e143c9e55807584dbc44088ad485f5d6ccfe3d0861f91dd7631fc",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/114",
+        "path_id": "-9222728140334642742",
+        "name": "website_cards_about_image_cards_watergatelogo"
+      }
+    ]
+  },
+  "watergate-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "8f802aeee2ff7e3b8c22325929ef708cb691dab98c802b5b11417466a709eef4",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "91",
+        "name": "website_watergate"
+      },
+      {
+        "file": "resources.assets",
+        "path_id": "144",
+        "name": "website_watergate"
+      }
+    ]
+  },
+  "cover-ignorance": {
+    "size": [
+      548,
+      690
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "486c39639f6a2e0991e0285066a292364a2036e277cf3956193bfc79f35ced64",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/108",
+        "path_id": "1667055991421139881",
+        "name": "website_leaks_ignorance_image_leaks_ignorancedocument"
+      }
+    ]
+  },
+  "cover-calvary": {
+    "size": [
+      548,
+      690
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "6693b0ac5b20744f7851dd592e52eb99d44fb470282b45928a9839aa52f1037e",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/108",
+        "path_id": "2273659550110092948",
+        "name": "website_leaks_school_image_leaks_schooldocument"
+      }
+    ]
+  },
+  "cover-flying-dog": {
+    "size": [
+      548,
+      690
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "6a712b85a660b8046594de1f1f22e9331d70fd62884ac8a6fd34ab2a6315a2cd",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/108",
+        "path_id": "2529616381547724185",
+        "name": "website_leaks_bayte_image_leaks_officialscanbayte"
+      }
+    ]
+  },
+  "parges-army-web": {
+    "size": [
+      650,
+      407
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "fb2976d7075baab3aac117128dcdf3953860207d268b0791b2d1bb38b66e077a",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/109",
+        "path_id": "-8230252863021382343",
+        "name": "website_pargesianarmy_home_image_pargesianarmy_logo"
+      },
+      {
+        "file": "AssetBundles/PCIGN/109",
+        "path_id": "-5993025156854554804",
+        "name": "header_image_pargesianarmy_logo"
+      }
+    ]
+  },
+  "parges-army-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "8f7c87d398a54df8de324c0e3c16ffe635048693f19dc7edce9246351cd3fd76",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "63",
+        "name": "website_pargesianarmy"
+      }
+    ]
+  },
+  "case-map": {
+    "size": [
+      1020,
+      516
+    ],
+    "format": 12,
+    "mips": 1,
+    "original_sha256": "6e2aa4ea348b0a4e20a6d897474da81bfb8180c0b9a1097b7f0b19fc44f3d2af",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/116",
+        "path_id": "7597794498610226129",
+        "name": "website_karenssite_latestcases_image_karenssite_story2"
+      }
+    ]
+  },
+  "raban-wallpaper": {
+    "size": [
+      1024,
+      796
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "8eefcf1a814817297a080190db2e61322922d2d1567ee15ba44eee151b407910",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/155",
+        "path_id": "-7207047932436022884",
+        "name": "insider_rabanpc_wallpaper"
+      },
+      {
+        "file": "sharedassets3.assets",
+        "path_id": "295",
+        "name": "insider_rabanpc_wallpaper"
+      }
+    ]
+  },
+  "award-ilya": {
+    "size": [
+      1024,
+      797
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "c588a30fb958d39044c0ae7a185fc5a48f771be4b38f4cdbb52ba7f0be92fa8f",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/158",
+        "path_id": "-7387140515947046777",
+        "name": "insider_ilyaspc_cardsclubaward_image_ilyaspc_cardsclubaward"
+      }
+    ]
+  },
+  "school-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "0af678bbf21f650b68eb5681ca9dbb8d9bd46092f19845f5f55afbbec15833f9",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "103",
+        "name": "website_school"
+      }
+    ]
+  },
+  "save-parges-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "947c884a37c4f74df28faf933bed9456ac13f6455f32fc085e32b7b98d0dc620",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "121",
+        "name": "website_vhart"
+      }
+    ]
+  },
+  "immigration-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "97024b97eece5443f6709a3ab007a24f7bfe51be9b6ea0888487a537c350a524",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "124",
+        "name": "website_immigration"
+      }
+    ]
+  },
+  "soteria-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "fec5410d890e9c0886e8f6c15377b523b19cc171c2b7080a3bfec02828787b52",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "142",
+        "name": "website_karenssite"
+      }
+    ]
+  },
+  "prava-bookmark": {
+    "size": [
+      260,
+      260
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "fa83cfaaebb93f86f4fac9344e2f1c4616e0955900773de299180e02194f6d3c",
+    "textures": [
+      {
+        "file": "resources.assets",
+        "path_id": "143",
+        "name": "website_prava"
+      }
+    ]
+  },
+  "show-conflict": {
+    "size": [
+      340,
+      50
+    ],
+    "format": 3,
+    "mips": 1,
+    "original_sha256": "a1bd4871ee3ce2a85b95db752902bfcf388c504c7585be1642134b69e47a15bc",
+    "textures": [
+      {
+        "file": "sharedassets3.assets",
+        "path_id": "149",
+        "name": "ibtn_showconflict"
+      }
+    ]
+  },
+  "connection-ended": {
+    "size": [
+      419,
+      66
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "747e601a0190f308f2c94f3b54179a831ec879f9bb754db7745b22112ee2552a",
+    "textures": [
+      {
+        "file": "sharedassets3.assets",
+        "path_id": "230",
+        "name": "listener_phone_equalizer_end"
+      }
+    ]
+  },
+  "rally-blabber": {
+    "size": [
+      900,
+      662
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "ba679e2143a77dc6d1b0a9dd79dc6a484ad695c64349456c05f33041c5b7e1ae",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/103",
+        "path_id": "-9114062035944851225",
+        "name": "website_blabber_ilyawantstoleave_image_blabber_riot"
+      },
+      {
+        "file": "AssetBundles/PCIGN/103",
+        "path_id": "1927220572140653757",
+        "name": "website_blabber_ilyawantstoleavewithkaren_image_blabber_riot"
+      },
+      {
+        "file": "AssetBundles/PCIGN/103",
+        "path_id": "1956618392400116663",
+        "name": "website_blabber_rabanmarried_image_blabber_riot"
+      },
+      {
+        "file": "AssetBundles/PCIGN/103",
+        "path_id": "4709689716220952208",
+        "name": "website_blabber_karenmarried_image_blabber_riot"
+      }
+    ]
+  },
+  "rally-socialite": {
+    "size": [
+      871,
+      663
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "adb6c22dcc5a9895e779f7270ab9fb5aa9718f13b94c5ea8a953d4c1d9690e23",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/107",
+        "path_id": "1891521093187159617",
+        "name": "website_socialite_davidjohns_image_socialite_riot"
+      }
+    ]
+  }
+}

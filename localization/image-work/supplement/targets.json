@@ -1,0 +1,183 @@
+{
+  "advert-rhosen": {
+    "size": [
+      292,
+      1024
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "70652234219061ca9a0efb2543fc90b34c4795a5bf7627c9cd7574298bcc6743",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-8953540055350197489",
+        "name": "dbanner_ads_ad_rhosen"
+      }
+    ]
+  },
+  "advert-university": {
+    "size": [
+      292,
+      1024
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "6b2cde7cf33097fa045cfeb0b3e0a034b97ac38fa12044418e8efb9623bc4864",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-7899360881735828355",
+        "name": "dbanner_ads_ad_university"
+      }
+    ]
+  },
+  "advert-bank": {
+    "size": [
+      292,
+      1024
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "db8c981b4ab61d68abf4e0d8ce9ec9da4070c0aa044e2023010cff79a3eca176",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-5188290991922409658",
+        "name": "dbanner_ads_ad_bank"
+      }
+    ]
+  },
+  "advert-singular": {
+    "size": [
+      292,
+      1024
+    ],
+    "format": 10,
+    "mips": 1,
+    "original_sha256": "9a2c79ca545157e51b68806ba445101514d4af00d82ddd9c4236e6af81941b31",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "7840367068512935216",
+        "name": "dbanner_ads_ad_singular"
+      }
+    ]
+  },
+  "film-feature": {
+    "size": [
+      1024,
+      800
+    ],
+    "format": 12,
+    "mips": 1,
+    "original_sha256": "c3118b95a1033ebeb2f2e0e71962021f320fc8c2b187085624d1dd13a1bf0604",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-6568610541690008661",
+        "name": "website_beholder_movie1_image_beholder_movieposter"
+      }
+    ]
+  },
+  "film-homepage": {
+    "size": [
+      1024,
+      800
+    ],
+    "format": 12,
+    "mips": 1,
+    "original_sha256": "d21bf3fbab29ee9b9b283fdc5782487f5125a14794ba0f5222f0697bf6587047",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-5362759540567418488",
+        "name": "website_beholder_home_image_beholder_movieposter"
+      }
+    ]
+  },
+  "film-timelines": {
+    "size": [
+      862,
+      1024
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "f7225606d2c302e534c8ee4544f7793e8bcb2a74e9fc3736c3165b6d390fefbf",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/23",
+        "path_id": "-7692601387765137194",
+        "name": "website_timelines_ilyawantstoleave_image_timelines_movieposter"
+      },
+      {
+        "file": "AssetBundles/PCIGN/23",
+        "path_id": "-3540668236709250523",
+        "name": "website_timelines_ilya_image_timelines_movieposter"
+      }
+    ]
+  },
+  "gym-feature": {
+    "size": [
+      1024,
+      658
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "c6ee7d2ecc347ff850a9cbfe081082a226df59d5900330c921ca460277686724",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-6488992746575704829",
+        "name": "website_beholder_gym_image_beholder_gym"
+      }
+    ]
+  },
+  "gym-headlines": {
+    "size": [
+      1024,
+      764
+    ],
+    "format": 12,
+    "mips": 1,
+    "original_sha256": "ab636d83c1b3c8602a1d4a2cdab3d00e96eba99c5c2d97d92336c002dec7b0ab",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "7182191202258203963",
+        "name": "website_beholder_headlinesday4ninacaught_image_beholder_gym"
+      }
+    ]
+  },
+  "thought-feature": {
+    "size": [
+      1024,
+      659
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "f0cdff313d9af6854f5801ca959b7735c24fc745204593f6272b38149d118d0d",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-5574429285461535499",
+        "name": "website_beholder_thought_image_beholder_thought"
+      }
+    ]
+  },
+  "thought-headlines": {
+    "size": [
+      1024,
+      762
+    ],
+    "format": 4,
+    "mips": 1,
+    "original_sha256": "79445755677e62bce1072169c659124e03464141bbe9e535fd0baaf2b81edb43",
+    "textures": [
+      {
+        "file": "AssetBundles/PCIGN/3",
+        "path_id": "-1041151319828110218",
+        "name": "website_beholder_headlinesday4ninacaughtupdate_image_beholder_thought"
+      }
+    ]
+  }
+}
