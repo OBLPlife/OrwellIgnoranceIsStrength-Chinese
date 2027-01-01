@@ -2,7 +2,7 @@
 
 适用于 Windows 版《Orwell: Ignorance is Strength》。
 
-**当前版本：** v0.1.1（预览版） · [Releases 下载页面](https://github.com/OBLPlife/OrwellIgnoranceIsStrength-Chinese/releases/latest)
+**当前版本：** v0.1.1 · [Releases 下载页面](https://github.com/OBLPlife/OrwellIgnoranceIsStrength-Chinese/releases/latest)
 
 ## 安装与还原
 
@@ -14,17 +14,13 @@
 4. 双击安装器，点击「安装」。
 5. 安装完成后，正常启动游戏。
 
-检测到游戏文件有差异时，安装器会询问是否继续安装。若部分资源缺失或不匹配，可选择「继续安装兼容项」。
-
 **还原游戏文件**
 
 退出游戏，在同一目录重新运行安装器，点击「还原」。
 
-安装器会自动备份需要替换的文件，并在安装或还原后校验文件。请保留游戏目录下的 `Orwell-ZH-17763934-originals` 文件夹，其中保存了原文件和安装记录。
+请保留游戏根目录下的 `Orwell-ZH-17763934-originals` 文件夹，还原时需要其中的原文件和安装记录。
 
-若部分备份缺失、损坏，或游戏文件在安装后被修改，可选择「继续还原安全项」，跳过受影响的文件。
-
-安装与还原过程均显示 Windows 原生绿色进度条和当前阶段状态。操作结束后，安装器会列出跳过的项目及原因。发生错误时会尝试回滚已替换的文件。
+安装与还原过程均显示 Windows 原生绿色进度条和当前阶段状态。
 
 ## 汉化内容
 
