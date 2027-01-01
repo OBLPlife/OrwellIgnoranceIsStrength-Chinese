@@ -1,16 +1,71 @@
 # 奥威尔：无知即力量 简体中文汉化补丁
 
-适用于《Orwell: Ignorance is Strength》。
+适用于 Steam PC 版《Orwell: Ignorance is Strength》，当前适配 Steam Build **17763934**。
 
-汉化补丁尚未发布，正式版本将在 [Releases 发布页面](https://github.com/OBLPlife/OrwellIgnoranceIsStrength-Chinese/releases/latest) 提供。
+**当前版本：** v0.1.0 · [Releases 下载页面](https://github.com/OBLPlife/OrwellIgnoranceIsStrength-Chinese/releases/latest)
 
 ## 安装与还原
 
-汉化补丁尚未发布，具体安装与还原步骤将在正式版本发布时补充。
+**安装汉化**
+
+1. 退出游戏。
+2. 从 [Releases](https://github.com/OBLPlife/OrwellIgnoranceIsStrength-Chinese/releases/latest) 下载 `Orwell_Ignorance_Is_Strength_ZH_CN_Setup.exe`。
+3. 将安装器放入游戏根目录，与 `Ignorance.exe` 位于同一文件夹。
+4. 双击安装器，点击「安装」。
+5. 安装完成后，从 Steam 正常启动游戏。
+
+**恢复英文原版**
+
+退出游戏，在同一目录重新运行安装器，点击「还原」。
+
+安装器会自动备份需要替换的原版文件，并在安装或还原后校验文件。原版备份保存在游戏目录下的 `Orwell-ZH-17763934-originals` 文件夹中；如需恢复原版，请保留该文件夹。
+
+安装器会检查游戏主程序是否匹配 Steam Build **17763934**。检测到不匹配的版本或文件改动时会停止操作，避免覆盖未知文件。
+
+安装与还原过程均显示 Windows 原生绿色进度条和当前阶段状态。发生错误时会尝试回滚已替换的文件。
 
 ## 汉化内容
 
-项目尚处于准备阶段，具体汉化范围及完成情况将在实际制作与校对后更新。
+- **游戏对话**：翻译游戏内人物对话及相关文本。
+- **文件与文档**：翻译游戏调查过程中出现的文件、资料和文档。
+- **菜单**：汉化游戏菜单及相关界面文本。
+- **游戏内图像**：处理游戏内图像中的中文本地化内容。
+- **视频字幕**：为序章及播客内容提供中文字幕。
+
+## 从源码构建
+
+构建环境：Windows、Python 3.11+、.NET Framework 4.x C# 编译器。
+
+**重新构建安装器**
+
+仓库中的 `resources/` 保存安装器使用的差分数据。执行：
+
+```powershell
+python build.py
+```
+
+生成单文件安装器 `Orwell_Ignorance_Is_Strength_ZH_CN_Setup.exe`。
+
+**重新生成汉化差分数据**
+
+`repack.py` 根据 `localization/staging/` 中的汉化文件及 `localization/steam-original/` 中匹配版本的原版游戏文件重新生成差分数据。需要安装 Python 依赖 `bsdiff4` 和 `numpy`，并使用未经修改的 Steam Build **17763934** 游戏文件。
+
+```powershell
+python repack.py
+```
+
+## 仓库结构
+
+| 路径 | 说明 |
+| --- | --- |
+| `localization/` | 汉化工作文件、原版资源及待打包的汉化文件 |
+| `resources/` | 安装器使用的文件清单及差分数据 |
+| `OrwellZh.cs` | 安装、还原、文件校验、备份及失败回滚逻辑 |
+| `SetupWindow.cs` | Windows 安装器界面及进度显示 |
+| `build.py` | 将源码和差分资源构建为单文件 EXE |
+| `repack.py` | 根据汉化文件重新生成差分资源 |
+| `setup_manifest.py` | 校验补丁文件清单 |
+| `setup.manifest` | Windows 程序清单 |
 
 ## 许可证
 
