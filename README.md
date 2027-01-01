@@ -1,6 +1,6 @@
 # 奥威尔：无知即力量 简体中文汉化补丁
 
-适用于 Windows 版《Orwell: Ignorance is Strength》，已在 Steam Build **17763934** 的游戏副本上验证安装与还原。其他版本的兼容性取决于实际游戏文件。
+适用于 Windows 版《Orwell: Ignorance is Strength》。
 
 **当前版本：** v0.1.1（预览版） · [Releases 下载页面](https://github.com/OBLPlife/OrwellIgnoranceIsStrength-Chinese/releases/latest)
 
